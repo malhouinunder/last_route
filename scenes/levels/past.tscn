@@ -10,22 +10,201 @@
 [ext_resource type="Texture2D" uid="uid://cf5fn6raxfu8p" path="res://tiled/medieval_tiled_ready/objects/Сияющий фиолетовый кристалл в пиксель-арте.png" id="7_vkj66"]
 [ext_resource type="Texture2D" uid="uid://bblwrn8vuwlhw" path="res://tiled/medieval_tiled_ready/objects/bench.png" id="7_vkk5c"]
 [ext_resource type="Texture2D" uid="uid://dqlejek1hykoe" path="res://tiled/medieval_tiled_ready/objects/stall_blue_b.png" id="8_4e0ty"]
+[ext_resource type="Texture2D" uid="uid://b817xbln7mhty" path="res://sprites/trees/tree_foliage_layer.png" id="9_xrmy5"]
 [ext_resource type="Texture2D" uid="uid://dmybd6csu1e4x" path="res://tiled/medieval_tiled_ready/objects/stall_blue_a.png" id="9_y5ln7"]
+[ext_resource type="Texture2D" uid="uid://brxpdefki5671" path="res://sprites/trees/tree_trunk_layer.png" id="10_h0xpo"]
 [ext_resource type="Texture2D" uid="uid://30tc3hcfxj4f" path="res://sprites/map-present-background.png" id="10_yjuob"]
 [ext_resource type="PackedScene" uid="uid://dp3n4dn7um5qw" path="res://scenes/player/player.tscn" id="11_pl8vo"]
 [ext_resource type="Script" uid="uid://cpuhfgpyaw57n" path="res://scripts/quests/fountain/fountain.gd" id="12_ahyu2"]
 [ext_resource type="Texture2D" uid="uid://dmjcqqxgnoqe8" path="res://tiled/medieval_tiled_ready/objects/fountain_large.png" id="13_4n4cp"]
 [ext_resource type="Texture2D" uid="uid://b3uq4321uaw3s" path="res://tiled/medieval_tiled_ready/objects/Выключенный фонтан с ключом под водой.png" id="14_vsa7o"]
 [ext_resource type="Texture2D" uid="uid://banrwebuf1mqd" path="res://tiled/medieval_tiled_ready/objects/Пиксельный фонтан с тихой водой.png" id="15_f3lb1"]
+[ext_resource type="Texture2D" uid="uid://cevf256qppaxs" path="res://sprites/fountains/future/fountain_future_stone_base.png" id="20_y5ln7"]
+[ext_resource type="Script" uid="uid://wm46m3ajmhq" path="res://scripts/quests/fountain/fountain_future.gd" id="20_yjuob"]
+[ext_resource type="Texture2D" uid="uid://dkdl3334gdl5y" path="res://sprites/fountains/future/fountain_future_water_stream.png" id="21_yjuob"]
+[ext_resource type="Texture2D" uid="uid://dr1u8weyko12l" path="res://sprites/fountains/future/fountain_future_water_surface.png" id="22_pl8vo"]
+[ext_resource type="Texture2D" uid="uid://d1etrgm5k2bp6" path="res://sprites/fountains/future/fountain_future_water_surface_nostream.png" id="23_ahyu2"]
+[ext_resource type="AudioStream" uid="uid://bmsodyy0h82vu" path="res://audio/06 Inquiry (Ib OST) (mp3cut.net).mp3" id="25_pl8vo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y6ge4"]
 size = Vector2(83, 82)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hoo4u"]
-size = Vector2(233, 177)
+size = Vector2(233, 204)
+
+[sub_resource type="Animation" id="Animation_vkk5c"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TreeLeaves:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_4e0ty"]
+resource_name = "Sway"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TreeLeaves:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.034906585, 0.0, -0.034906585, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y5ln7"]
+_data = {
+&"RESET": SubResource("Animation_vkk5c"),
+&"Sway": SubResource("Animation_4e0ty")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7hcxj"]
 size = Vector2(235, 202)
+
+[sub_resource type="Animation" id="Animation_4n4cp"]
+resource_name = "FountainFlow"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WaterStream:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.46666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(8.90905, -90.18183), Vector2(8.909, -88.182)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WaterDetails:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.46666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(10.272731, -82.9091), Vector2(10.727251, -86.545456)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WaterDetails:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.46666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.23734884, 0.23260775), Vector2(0.21159871, 0.21980365)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WaterDetails2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.49),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(8.909092, -87.45456), Vector2(10.727251, -82.45456)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("WaterDetails2:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.49),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.2048813, 0.22833972), Vector2(0.23399019, 0.2400768)]
+}
+
+[sub_resource type="Animation" id="Animation_vsa7o"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WaterStream:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(8.90905, -90.18183)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WaterDetails:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(10.727251, -86.545456)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WaterDetails:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.21159871, 0.21980365)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WaterDetails2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(10.727251, -82.45456)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("WaterDetails2:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.23399019, 0.2400768)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f3lb1"]
+_data = {
+&"FountainFlow": SubResource("Animation_4n4cp"),
+&"RESET": SubResource("Animation_vsa7o")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_clmjp"]
 size = Vector2(35, 657)
@@ -35,6 +214,7 @@ size = Vector2(1024, 20)
 
 [node name="Past" type="Node2D" unique_id=1208322728]
 y_sort_enabled = true
+scale = Vector2(1.1, 1.1)
 script = ExtResource("1_cg0l0")
 target_scene = "uid://ccq6lpwro8n22"
 
@@ -69,22 +249,41 @@ scale = Vector2(1.1093507, 0.8837698)
 texture = ExtResource("5_xrmy5")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Tree" unique_id=965998402]
-position = Vector2(0.19252442, -73.130005)
+visible = false
+position = Vector2(1.9535422e-05, -76)
 scale = Vector2(0.09033571, 0.07415453)
 texture = ExtResource("6_h0xpo")
 
 [node name="CrystalPickup" type="Area2D" parent="Tree" unique_id=185141247]
+z_index = 1
 position = Vector2(0, 19)
 script = ExtResource("7_kyxqv")
 
 [node name="Sprite2D" type="Sprite2D" parent="Tree/CrystalPickup" unique_id=1834719485]
-position = Vector2(-2.975, -111.3)
-scale = Vector2(0.053336114, 0.05533537)
+position = Vector2(15.312477, -104.37501)
+scale = Vector2(0.021163436, 0.018864315)
 texture = ExtResource("7_vkj66")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tree/CrystalPickup" unique_id=1625252727]
-position = Vector2(1.5, -63.5)
+position = Vector2(1.5, -77)
 shape = SubResource("RectangleShape2D_hoo4u")
+
+[node name="TreeVisual" type="Node2D" parent="Tree" unique_id=1554141569]
+position = Vector2(3, -93)
+scale = Vector2(1.5, 1.5)
+
+[node name="TreeTrunk" type="Sprite2D" parent="Tree/TreeVisual" unique_id=96948374]
+scale = Vector2(0.08914556, 0.07580175)
+texture = ExtResource("10_h0xpo")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Tree/TreeVisual" unique_id=1592319985]
+libraries/ = SubResource("AnimationLibrary_y5ln7")
+autoplay = &"Sway"
+
+[node name="TreeLeaves" type="Sprite2D" parent="Tree/TreeVisual" unique_id=1655031386]
+position = Vector2(0, 1.5258789e-05)
+scale = Vector2(0.090671346, 0.07580175)
+texture = ExtResource("9_xrmy5")
 
 [node name="lavocka" type="Node2D" parent="." unique_id=1982526651]
 position = Vector2(1, 347)
@@ -133,7 +332,7 @@ texture = ExtResource("10_yjuob")
 centered = false
 
 [node name="Player" parent="." unique_id=1560257212 instance=ExtResource("11_pl8vo")]
-position = Vector2(428, 430)
+position = Vector2(428.1818, 413.63635)
 
 [node name="Fountain" type="Node2D" parent="." unique_id=1582752166 node_paths=PackedStringArray("richag", "player")]
 position = Vector2(417, 372)
@@ -142,21 +341,22 @@ richag = NodePath("../Richag")
 player = NodePath("../Player")
 
 [node name="Fontan" type="Node2D" parent="Fountain" unique_id=267435778]
+visible = false
 scale = Vector2(1.0000001, 1.0000001)
 
 [node name="Sprite2D" type="Sprite2D" parent="Fountain/Fontan" unique_id=160603133]
+visible = false
 position = Vector2(8.999995, -91)
 scale = Vector2(0.7881772, 0.9014082)
 texture = ExtResource("13_4n4cp")
 
 [node name="FontanwithKey" type="Node2D" parent="Fountain" unique_id=1223955226]
-visible = false
 position = Vector2(2, 2)
 scale = Vector2(1.0000001, 1.0000001)
 
 [node name="Sprite2D" type="Sprite2D" parent="Fountain/FontanwithKey" unique_id=1230180778]
-position = Vector2(6.1999874, -91.093)
-scale = Vector2(0.13191834, 0.1478302)
+position = Vector2(6.909056, -91.092995)
+scale = Vector2(0.13283856, 0.14783019)
 texture = ExtResource("14_vsa7o")
 
 [node name="FontanWithoutKey" type="Node2D" parent="Fountain" unique_id=1552242039]
@@ -165,16 +365,51 @@ position = Vector2(-2, 1)
 scale = Vector2(1.0000001, 1.0000001)
 
 [node name="Sprite2D" type="Sprite2D" parent="Fountain/FontanWithoutKey" unique_id=781722303]
-position = Vector2(9.500014, -91.477)
-scale = Vector2(0.12979591, 0.14723209)
+position = Vector2(11.136364, -90.43155)
+scale = Vector2(0.13246751, 0.14560367)
 texture = ExtResource("15_f3lb1")
 
 [node name="InteractArea" type="Area2D" parent="Fountain" unique_id=927000521]
 position = Vector2(5, -52)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Fountain/InteractArea" unique_id=1401163472]
-position = Vector2(3.5, -1)
+position = Vector2(3.5, -1.0000305)
 shape = SubResource("RectangleShape2D_7hcxj")
+
+[node name="FountainFuture" type="Node2D" parent="Fountain" unique_id=290761402]
+visible = false
+position = Vector2(0.27271616, -2.000011)
+script = ExtResource("20_yjuob")
+
+[node name="StoneBase" type="Sprite2D" parent="Fountain/FountainFuture" unique_id=831270635]
+position = Vector2(8.909091, -86.54547)
+scale = Vector2(0.79265547, 0.89201874)
+texture = ExtResource("20_y5ln7")
+
+[node name="WaterStream" type="Sprite2D" parent="Fountain/FountainFuture" unique_id=199784684]
+z_index = 1
+position = Vector2(8.90905, -90.18183)
+scale = Vector2(0.8374382, 0.97311157)
+texture = ExtResource("21_yjuob")
+
+[node name="WaterSurface" type="Sprite2D" parent="Fountain/FountainFuture" unique_id=1184134670]
+position = Vector2(9.363622, -89.27274)
+scale = Vector2(0.8195253, 0.9524115)
+texture = ExtResource("22_pl8vo")
+
+[node name="WaterDetails" type="Sprite2D" parent="Fountain/FountainFuture" unique_id=1012845357]
+position = Vector2(10.727251, -86.545456)
+scale = Vector2(0.21159871, 0.21980365)
+texture = ExtResource("23_ahyu2")
+
+[node name="WaterDetails2" type="Sprite2D" parent="Fountain/FountainFuture" unique_id=1283179712]
+position = Vector2(10.727251, -82.45456)
+scale = Vector2(0.23399019, 0.2400768)
+texture = ExtResource("23_ahyu2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fountain/FountainFuture" unique_id=1322638944]
+libraries/ = SubResource("AnimationLibrary_f3lb1")
+autoplay = &"FountainFlow"
 
 [node name="WorldBounds" type="StaticBody2D" parent="." unique_id=647831556]
 
@@ -193,3 +428,8 @@ shape = SubResource("RectangleShape2D_53qps")
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="WorldBounds" unique_id=377236092]
 position = Vector2(479, -7)
 shape = SubResource("RectangleShape2D_53qps")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=702092726]
+stream = ExtResource("25_pl8vo")
+volume_db = 2.0
+autoplay = true

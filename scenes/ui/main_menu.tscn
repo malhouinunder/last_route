@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://0dhmd8no33rw" path="res://main_menu.gd" id="1_fe2o3"]
 [ext_resource type="Texture2D" uid="uid://7nmccjefo73w" path="res://sprites/ui/Маяк в сумеречном море.png" id="1_sl1te"]
+[ext_resource type="AudioStream" uid="uid://cqy110yibwbco" path="res://audio/05 Memory (Ib OST) (mp3cut.net).mp3" id="3_1g8jr"]
 
 [node name="MainMenu" type="Control" unique_id=1850622344]
 layout_mode = 3
@@ -45,3 +46,8 @@ text = "Играть"
 layout_mode = 2
 theme_override_font_sizes/font_size = 35
 text = "Выход"
+
+[node name="MenuMusic" type="AudioStreamPlayer2D" parent="." unique_id=947692731]
+stream = ExtResource("3_1g8jr")
+volume_db = 2.0
+autoplay = true

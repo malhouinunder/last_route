@@ -24,6 +24,12 @@
 [ext_resource type="Script" uid="uid://da1s3uwt52gy6" path="res://lighthouse.gd" id="22_15uwk"]
 [ext_resource type="Texture2D" uid="uid://bmx5vropxcob5" path="res://tiled/medieval_tiled_ready/objects/Пиксельный маяк с четырьмя ромбовидными нишами.png" id="22_jylqy"]
 [ext_resource type="PackedScene" uid="uid://nq8empvtslpu" path="res://scenes/levels/level_02.tscn" id="23_qpsvp"]
+[ext_resource type="Texture2D" uid="uid://bfi5q188n3m28" path="res://tiled/medieval_tiled_ready/objects/crack1.png" id="26_ad5sr"]
+[ext_resource type="Texture2D" uid="uid://beq22fdk86a88" path="res://tiled/medieval_tiled_ready/objects/crack2.png" id="27_bs8fg"]
+[ext_resource type="Texture2D" uid="uid://d2yhuqiw2itk0" path="res://sprites/fountains/past/fountain_past_stone_base_cracked.png" id="27_dvp1m"]
+[ext_resource type="Texture2D" uid="uid://c5dctvmjoldho" path="res://sprites/fountains/past/fountain_past_water_surface.png" id="28_jeemn"]
+[ext_resource type="Texture2D" uid="uid://dfp12xl51trja" path="res://sprites/fountains/past/fountain_past_water_details.png" id="29_3wyk5"]
+[ext_resource type="AudioStream" uid="uid://c5kw5bs4f0iiw" path="res://audio/01 Dining Room (Ib OST) (mp3cut.net).mp3" id="30_dvp1m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y6ge4"]
 size = Vector2(180, 84)
@@ -57,6 +63,115 @@ size = Vector2(145.5, 63)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xsfs5"]
 size = Vector2(167, 120)
+
+[sub_resource type="Animation" id="Animation_2r05j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WaterDetails:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.2, 0.229)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WaterDetails:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(12.000008, -67)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WaterDetails2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(11.000004, -62)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WaterDetails2:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.21509431, 0.24058317)]
+}
+
+[sub_resource type="Animation" id="Animation_bc4a4"]
+resource_name = "WaterRipple"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WaterDetails:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.2, 0.229), Vector2(0.16226417, 0.18226002)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WaterDetails:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(11.000004, -63), Vector2(12.000008, -67)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WaterDetails2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(11.181797, -67.45456), Vector2(11.000004, -62)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WaterDetails2:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.156, 0.179), Vector2(0.21509431, 0.24058317)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fh7eg"]
+_data = {
+&"RESET": SubResource("Animation_2r05j"),
+&"WaterRipple": SubResource("Animation_bc4a4")
+}
 
 [node name="Main" type="Node2D" unique_id=1208322728]
 y_sort_enabled = true
@@ -280,3 +395,57 @@ position = Vector2(-32, -22)
 shape = SubResource("RectangleShape2D_xsfs5")
 
 [node name="Message" type="AcceptDialog" parent="LightHouse" unique_id=137149151]
+
+[node name="Crack1" type="Sprite2D" parent="." unique_id=679829591]
+position = Vector2(390, 353)
+texture = ExtResource("26_ad5sr")
+
+[node name="Crack2" type="Sprite2D" parent="." unique_id=345306561]
+position = Vector2(460, 352)
+texture = ExtResource("27_bs8fg")
+
+[node name="Crack3" type="Sprite2D" parent="." unique_id=624545134]
+position = Vector2(361.5, 342)
+scale = Vector2(0.6851856, 0.89473635)
+texture = ExtResource("26_ad5sr")
+
+[node name="Crack4" type="Sprite2D" parent="." unique_id=1570399196]
+position = Vector2(493.5, 341)
+scale = Vector2(0.6481481, 0.8947368)
+texture = ExtResource("26_ad5sr")
+
+[node name="Crack5" type="Sprite2D" parent="." unique_id=2111061752]
+position = Vector2(470, 247)
+texture = ExtResource("26_ad5sr")
+
+[node name="FountainPresent" type="Node2D" parent="." unique_id=1193126659]
+position = Vector2(416, 372)
+
+[node name="StoneBase" type="Sprite2D" parent="FountainPresent" unique_id=1100471974]
+position = Vector2(10.500009, -67.00001)
+scale = Vector2(0.15188676, 0.17253946)
+texture = ExtResource("27_dvp1m")
+
+[node name="WaterSurface" type="Sprite2D" parent="FountainPresent" unique_id=312704434]
+position = Vector2(10.500002, -67.49999)
+scale = Vector2(0.1537736, 0.18104497)
+texture = ExtResource("28_jeemn")
+
+[node name="WaterDetails" type="Sprite2D" parent="FountainPresent" unique_id=301426653]
+position = Vector2(12.000008, -67)
+scale = Vector2(0.2, 0.229)
+texture = ExtResource("29_3wyk5")
+
+[node name="WaterDetails2" type="Sprite2D" parent="FountainPresent" unique_id=1510633292]
+position = Vector2(11.000004, -62)
+scale = Vector2(0.21509431, 0.24058317)
+texture = ExtResource("29_3wyk5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="FountainPresent" unique_id=922922785]
+libraries/ = SubResource("AnimationLibrary_fh7eg")
+autoplay = &"WaterRipple"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1077653186]
+stream = ExtResource("30_dvp1m")
+volume_db = 2.0
+autoplay = true

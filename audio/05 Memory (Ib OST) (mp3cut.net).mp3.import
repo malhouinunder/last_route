@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cqy110yibwbco"
+path="res://.godot/imported/05 Memory (Ib OST) (mp3cut.net).mp3-5ef18dcb4f14b3bd8a029bb660a83552.mp3str"
+
+[deps]
+
+source_file="res://audio/05 Memory (Ib OST) (mp3cut.net).mp3"
+dest_files=["res://.godot/imported/05 Memory (Ib OST) (mp3cut.net).mp3-5ef18dcb4f14b3bd8a029bb660a83552.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

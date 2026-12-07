@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bmsodyy0h82vu"
+path="res://.godot/imported/06 Inquiry (Ib OST) (mp3cut.net).mp3-9b9ab2cdf405fa6e4de69bd4ab66682d.mp3str"
+
+[deps]
+
+source_file="res://audio/06 Inquiry (Ib OST) (mp3cut.net).mp3"
+dest_files=["res://.godot/imported/06 Inquiry (Ib OST) (mp3cut.net).mp3-9b9ab2cdf405fa6e4de69bd4ab66682d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

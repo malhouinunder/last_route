@@ -12,6 +12,7 @@ extends Node2D
 @onready var fountain_on: Node2D = $Fontan
 @onready var fountain_with_key: Node2D = $FontanwithKey
 @onready var fountain_without_key: Node2D = $FontanWithoutKey
+@onready var fountain_future: Node2D = $FountainFuture
 
 
 func _ready() -> void:
@@ -39,9 +40,16 @@ func update_visuals() -> void:
 	var is_off := GameState.fountain_turned_off
 	var has_key := GameState.has_fountain_key
 
+	# Рычаг
 	lever_up.visible = not is_off
 	lever_down.visible = is_off
 
-	fountain_on.visible = not is_off
+	# Фонтаны
+	fountain_on.visible = false
+	fountain_future.visible = not is_off
 	fountain_with_key.visible = is_off and not has_key
 	fountain_without_key.visible = is_off and has_key
+
+	# Останавливаем анимацию будущего фонтана
+	if is_off:
+		fountain_future.call("stop_fountain")

@@ -135,4 +135,5 @@ theme_override_constants/margin_right = 12
 
 [node name="Era" type="Label" parent="EraPanel/MarginContainer" unique_id=315189823]
 layout_mode = 2
-text = "Взаимодействовать (Е)"
+text = "Взаимодействовать (Е)
+Переключить время (T)"
